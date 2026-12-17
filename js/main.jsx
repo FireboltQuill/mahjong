@@ -2353,8 +2353,8 @@ function MahjongGame() {
 
             <h3 style={S.helpSectionTitle}>{isEn ? "Gang Details" : "杠牌详情"}</h3>
             <p style={S.helpText}>{isEn
-              ? "Exposed Gang: claim a discard when you hold 3 of it. Concealed Gang: declare on your turn when you hold all 4. Both draw a replacement tile. Concealed Gangs stay face-down and don't count as open melds."
-              : "明杠：别人打出你有三张的牌时杠。暗杠：手中四张相同时声明。杠后都要补一张牌。暗杠不算明牌。"
+              ? "Exposed Gang: claim a discard when you hold 3 of it. Concealed Gang: declare on your turn when you hold all 4. Both draw a replacement tile. Concealed Gangs stay face-down to the other players (you can see your own) and don't count as open melds."
+              : "明杠：别人打出你有三张的牌时杠。暗杠：手中四张相同时声明。杠后都要补一张牌。暗杠对其他玩家保持背面朝上（自己可见），不算明牌。"
             }</p>
 
             <h3 style={S.helpSectionTitle}>{isEn ? "Round End" : "一局结束"}</h3>
@@ -2661,15 +2661,15 @@ function MahjongGame() {
         {player.openMelds.length > 0 && (
           <div style={S.playerMeldsRow}>
             {player.openMelds.map((m) => (
-              <div key={m.tiles[0].id} style={S.playerMeldGroup}>
-                {m.tiles.map((t) => {
-                  const hidden = m.concealed && !roundOver;
-                  return (
-                    <span key={t.id} style={{ ...S.playerMeldTile, ...(hidden ? S.concealedTile : {}), ...animStyleFor(t.id) }}>
-                      {hidden ? "🀫" : tileSymbol(t)}
-                    </span>
-                  );
-                })}
+              // Your own concealed gang is always face-up to you; the dashed
+              // outline + "hidden" tag mark it as unseen by opponents (their
+              // strips still render it as 🀫 until the round ends).
+              <div key={m.tiles[0].id} style={{ ...S.playerMeldGroup, ...(m.concealed ? S.playerConcealedMeldGroup : {}) }}>
+                {m.tiles.map((t) => (
+                  <span key={t.id} style={{ ...S.playerMeldTile, ...animStyleFor(t.id) }}>
+                    {tileSymbol(t)}
+                  </span>
+                ))}
                 <span style={S.meldTag}>{m.claimed ? L.open : L.hidden}</span>
               </div>
             ))}

@@ -537,6 +537,8 @@ function makeStyles(vw, vh) {
     borderRadius: s(6), border: "none", alignItems: "center",
   },
   playerMeldTile: { ...tileBase, fontSize: s(48), lineHeight: 1 },
+  // Your own concealed gang: face-up to you, outlined to show opponents can't see it.
+  playerConcealedMeldGroup: { border: `1px dashed ${goldDim}`, background: "rgba(0,0,0,0.18)" },
   meldTag: { fontSize: ts(8), color: greenDim, marginLeft: s(4), textTransform: "uppercase", letterSpacing: 1 },
 
   // Player hand + info block. The row wraps the hand tiles and the
